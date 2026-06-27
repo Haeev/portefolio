@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Loïc Nowakowski — Portfolio",
+    "description": "Développeur et builder AI-native. Portfolio Fusion — outils, interfaces et systèmes qui tiennent.",
+    "openGraph": {
+      "title": "Loïc Nowakowski — Portfolio Fusion",
+      "description": "Développeur et builder AI-native. Je conçois des outils, des interfaces et des systèmes qui tiennent.",
+      "siteName": "Loïc Nowakowski"
+    }
+  },
+  "nav": {
+    "name": "Loïc Nowakowski",
+    "projects": "PROJETS",
+    "skills": "COMPÉTENCES",
+    "stack": "STACK",
+    "contact": "CONTACT",
+    "available": "DISPONIBLE",
+    "langSwitch": "EN",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu"
+  },
+  "hero": {
+    "kicker": "//  PORTFOLIO · 2026",
+    "overline": "LOÏC",
+    "name": "NOWAKOWSKI",
+    "subtitle": "Développeur et builder AI-native. Je conçois des outils, des interfaces et des systèmes qui tiennent.",
+    "ctaProjects": "VOIR LES PROJETS",
+    "ctaContact": "ME CONTACTER",
+    "labelLocation": "STIRING-WENDEL",
+    "labelCoords": "49.2050° N · 6.9340° E",
+    "labelBuild": "BUILD · SHIP · REPEAT",
+    "labelScroll": "SCROLL"
+  },
+  "projects": {
+    "kicker": "// 01 · PROJETS",
+    "title": "CE QUE JE CONSTRUIS",
+    "viewAll": "TOUT VOIR →",
+    "viewProject": "VOIR LE PROJET →",
+    "labelCount": "// PROJETS · {count, number, minimumIntegerDigits: 2}"
+  },
+  "stack": {
+    "kicker": "// 02 · STACK",
+    "title": "MON ARSENAL",
+    "subtitle": "Les outils avec lesquels je construis au quotidien.",
+    "infraCategory": "INFRA & OUTILS",
+    "labelTools": "// TOOLS · 20",
+    "labelCoords": "49.2050° N · 6.9340° E"
+  },
+  "activity": {
+    "kicker": "// 03 · GITHUB",
+    "title": "ACTIVITÉ",
+    "subtitle": "Ce que je pousse en public.",
+    "live": "LIVE",
+    "degraded": "HORS LIGNE",
+    "updatedAt": "Mis à jour {relativeTime}",
+    "fallbackUpdated": "Données indisponibles — affichage de secours",
+    "stats": {
+      "commits": { "label": "COMMITS" },
+      "repos": { "label": "REPOS" },
+      "stars": { "label": "STARS" },
+      "streak": { "label": "STREAK", "suffix": " J" }
+    },
+    "labelData": "// DATA · GITHUB",
+    "labelCoords": "49.2050° N · 6.9340° E"
+  },
+  "playground": {
+    "kicker": "// 04 · PLAYGROUND",
+    "title": "CODE EN DIRECT",
+    "subtitle": "Touche au code, ça tourne pour de vrai.",
+    "filename": "demo.jsx",
+    "run": "RUN",
+    "output": "OUTPUT",
+    "labelLive": "// LIVE · EDITOR",
+    "loading": "Chargement de l'éditeur…",
+    "demos": {
+      "pulse": "Pulse",
+      "neon": "Neon Grid",
+      "fibonacci": "Fibonacci"
+    }
+  },
+  "arcade": {
+    "kicker": "// 05 · ARCADE",
+    "title": "PAUSE",
+    "subtitle": "Un petit monde néon. Joue directement ici, ou passe en plein écran.",
+    "level": "NIVEAU 01",
+    "score": "SCORE: 1280",
+    "controls": "← → pour bouger · ESPACE pour sauter",
+    "fullscreen": "PLEIN ÉCRAN →",
+    "labelGame": "// GAME · 01"
+  },
+  "about": {
+    "kicker": "// 06 · À PROPOS",
+    "quote": "Du poids, et de la précision.",
+    "para1": "Je construis parce que c'est ce qui me tient. Des outils, des interfaces, des systèmes : j'aime quand ça tourne et quand ça tient dans le temps.",
+    "para2": "Je travaille en AI-native, avec des workflows agentic au quotidien (Claude Code, Cursor), pour aller vite sans jamais sacrifier le soin.",
+    "para3": "À côté, je tire à l'arc et j'écoute de la musique lourde quand je build. La précision et le poids : ça résume assez bien ma façon de faire.",
+    "sound": "SON",
+    "labelLocation": "STIRING-WENDEL · FR",
+    "labelCoords": "49.2050° N · 6.9340° E"
+  },
+  "contact": {
+    "kicker": "// 07 · CONTACT",
+    "title": "ON CONSTRUIT QUELQUE CHOSE ?",
+    "subtitle": "Un projet, une mission, une idée ? Écris-moi.",
+    "github": "GITHUB",
+    "linkedin": "LINKEDIN",
+    "x": "X",
+    "available": "DISPONIBLE",
+    "timezone": "UTC+1 · CET"
+  },
+  "footer": {
+    "name": "Loïc Nowakowski",
+    "location": "Stiring-Wendel · FR",
+    "projects": "PROJETS",
+    "stack": "STACK",
+    "contact": "CONTACT",
+    "langSwitch": "EN",
+    "technical": "FUSION · 2026 · NEXT.JS 14",
+    "coords": "49.2050° N · 6.9340° E",
+    "signature": "LN"
+  },
+  "projectsPage": {
+    "meta": {
+      "title": "Projets",
+      "description": "Projets sélectionnés — outils, interfaces et systèmes construits pour durer."
+    },
+    "kicker": "// PROJETS",
+    "title": "TOUS LES PROJETS",
+    "subtitle": "Une sélection de ce que je construis — side projects, outils open source et produits clients.",
+    "empty": "Aucun projet publié pour le moment.",
+    "back": "← Retour aux projets",
+    "context": "Contexte",
+    "description": "Description",
+    "learnings": "Ce que j'ai appris",
+    "gallery": "Galerie",
+    "role": "Rôle",
+    "stack": "Stack",
+    "viewProject": "Voir le projet",
+    "links": {
+      "title": "Liens",
+      "repo": "Repository",
+      "live": "Live",
+      "article": "Article"
+    },
+    "status": {
+      "inProgress": "En cours",
+      "completed": "Terminé",
+      "archived": "Archivé"
+    }
+  },
+  "common": {
+    "coords": "49.2050° N · 6.9340° E"
+  },
+  "stubs": {
+    "play": {
+      "title": "Arcade",
+      "message": "Bientôt — le jeu complet arrive prochainement.",
+      "back": "← Retour à l'accueil"
+    }
+  }
+}

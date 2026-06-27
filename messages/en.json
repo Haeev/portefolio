@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Loïc Nowakowski — Portfolio",
+    "description": "AI-native developer and builder. Fusion portfolio — tools, interfaces and systems built to last.",
+    "openGraph": {
+      "title": "Loïc Nowakowski — Fusion Portfolio",
+      "description": "AI-native developer and builder. I design tools, interfaces and systems built to last.",
+      "siteName": "Loïc Nowakowski"
+    }
+  },
+  "nav": {
+    "name": "Loïc Nowakowski",
+    "projects": "PROJECTS",
+    "skills": "SKILLS",
+    "stack": "STACK",
+    "contact": "CONTACT",
+    "available": "AVAILABLE",
+    "langSwitch": "FR",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu"
+  },
+  "hero": {
+    "kicker": "//  PORTFOLIO · 2026",
+    "overline": "LOÏC",
+    "name": "NOWAKOWSKI",
+    "subtitle": "AI-native developer and builder. I design tools, interfaces and systems built to last.",
+    "ctaProjects": "VIEW PROJECTS",
+    "ctaContact": "GET IN TOUCH",
+    "labelLocation": "STIRING-WENDEL",
+    "labelCoords": "49.2050° N · 6.9340° E",
+    "labelBuild": "BUILD · SHIP · REPEAT",
+    "labelScroll": "SCROLL"
+  },
+  "projects": {
+    "kicker": "// 01 · PROJECTS",
+    "title": "WHAT I BUILD",
+    "viewAll": "VIEW ALL →",
+    "viewProject": "VIEW PROJECT →",
+    "labelCount": "// PROJECTS · {count, number, minimumIntegerDigits: 2}"
+  },
+  "stack": {
+    "kicker": "// 02 · STACK",
+    "title": "MY ARSENAL",
+    "subtitle": "The tools I use to build every day.",
+    "infraCategory": "INFRA & TOOLS",
+    "labelTools": "// TOOLS · 20",
+    "labelCoords": "49.2050° N · 6.9340° E"
+  },
+  "activity": {
+    "kicker": "// 03 · GITHUB",
+    "title": "ACTIVITY",
+    "subtitle": "What I push in public.",
+    "live": "LIVE",
+    "degraded": "OFFLINE",
+    "updatedAt": "Updated {relativeTime}",
+    "fallbackUpdated": "Data unavailable — showing cached fallback",
+    "stats": {
+      "commits": { "label": "COMMITS" },
+      "repos": { "label": "REPOS" },
+      "stars": { "label": "STARS" },
+      "streak": { "label": "STREAK", "suffix": " D" }
+    },
+    "labelData": "// DATA · GITHUB",
+    "labelCoords": "49.2050° N · 6.9340° E"
+  },
+  "playground": {
+    "kicker": "// 04 · PLAYGROUND",
+    "title": "LIVE CODE",
+    "subtitle": "Touch the code — it runs for real.",
+    "filename": "demo.jsx",
+    "run": "RUN",
+    "output": "OUTPUT",
+    "labelLive": "// LIVE · EDITOR",
+    "loading": "Loading editor…",
+    "demos": {
+      "pulse": "Pulse",
+      "neon": "Neon Grid",
+      "fibonacci": "Fibonacci"
+    }
+  },
+  "arcade": {
+    "kicker": "// 05 · ARCADE",
+    "title": "PAUSE",
+    "subtitle": "A little neon world. Play here, or go fullscreen.",
+    "level": "LEVEL 01",
+    "score": "SCORE: 1280",
+    "controls": "← → to move · SPACE to jump",
+    "fullscreen": "FULLSCREEN →",
+    "labelGame": "// GAME · 01"
+  },
+  "about": {
+    "kicker": "// 06 · ABOUT",
+    "quote": "Weight, and precision.",
+    "para1": "I build because that's what keeps me going. Tools, interfaces, systems — I love when it runs and when it lasts.",
+    "para2": "I work AI-native, with agentic workflows daily (Claude Code, Cursor), to move fast without ever sacrificing care.",
+    "para3": "On the side, I shoot archery and listen to heavy music while I build. Precision and weight — that sums up how I work.",
+    "sound": "SOUND",
+    "labelLocation": "STIRING-WENDEL · FR",
+    "labelCoords": "49.2050° N · 6.9340° E"
+  },
+  "contact": {
+    "kicker": "// 07 · CONTACT",
+    "title": "LET'S BUILD SOMETHING?",
+    "subtitle": "A project, a mission, an idea? Write to me.",
+    "github": "GITHUB",
+    "linkedin": "LINKEDIN",
+    "x": "X",
+    "available": "AVAILABLE",
+    "timezone": "UTC+1 · CET"
+  },
+  "footer": {
+    "name": "Loïc Nowakowski",
+    "location": "Stiring-Wendel · FR",
+    "projects": "PROJECTS",
+    "stack": "STACK",
+    "contact": "CONTACT",
+    "langSwitch": "FR",
+    "technical": "FUSION · 2026 · NEXT.JS 14",
+    "coords": "49.2050° N · 6.9340° E",
+    "signature": "LN"
+  },
+  "projectsPage": {
+    "meta": {
+      "title": "Projects",
+      "description": "Selected projects — tools, interfaces and systems built to last."
+    },
+    "kicker": "// PROJECTS",
+    "title": "ALL PROJECTS",
+    "subtitle": "A selection of what I build — side projects, open-source tools and client products.",
+    "empty": "No published projects yet.",
+    "back": "← Back to projects",
+    "context": "Context",
+    "description": "Description",
+    "learnings": "What I learned",
+    "gallery": "Gallery",
+    "role": "Role",
+    "stack": "Stack",
+    "viewProject": "View project",
+    "links": {
+      "title": "Links",
+      "repo": "Repository",
+      "live": "Live",
+      "article": "Article"
+    },
+    "status": {
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "archived": "Archived"
+    }
+  },
+  "common": {
+    "coords": "49.2050° N · 6.9340° E"
+  },
+  "stubs": {
+    "play": {
+      "title": "Arcade",
+      "message": "Coming soon — the full game is on its way.",
+      "back": "← Back to home"
+    }
+  }
+}

@@ -29,15 +29,13 @@ export const AboutSection = () => {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="absolute bottom-10 right-6 flex items-center gap-2 md:right-10"
-          aria-label={t('sound')}
-          tabIndex={0}
+        <div
+          className="absolute bottom-10 right-6 flex items-center gap-2 opacity-40 md:right-10"
+          aria-hidden="true"
         >
-          <Volume2 className="h-3.5 w-3.5 text-faint" aria-hidden="true" />
+          <Volume2 className="h-3.5 w-3.5 text-faint" />
           <MicroLabel>{t('sound')}</MicroLabel>
-        </button>
+        </div>
         <MicroLabel className="absolute bottom-10 left-6 md:left-10">{t('labelLocation')}</MicroLabel>
         <MicroLabel className="absolute bottom-10 right-24 md:right-32">{t('labelCoords')}</MicroLabel>
       </div>

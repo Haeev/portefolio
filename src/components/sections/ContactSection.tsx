@@ -90,24 +90,6 @@ export const ContactSection = () => {
           >
             {t('github')}
           </a>
-          <span className="h-3.5 w-px bg-hairline" />
-          <a
-            href={SOCIAL_LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-body text-sm font-semibold uppercase tracking-nav text-primary hover:text-violet"
-          >
-            {t('linkedin')}
-          </a>
-          <span className="h-3.5 w-px bg-hairline" />
-          <a
-            href={SOCIAL_LINKS.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-body text-sm font-semibold uppercase tracking-nav text-primary hover:text-violet"
-          >
-            {t('x')}
-          </a>
         </div>
 
         <div className="absolute -bottom-16 left-0 flex items-center gap-2">

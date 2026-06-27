@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
-import Link from 'next/link'
-import { SECTION_IDS } from '@/lib/constants'
+import { Link, usePathname } from '@/i18n/navigation'
+import { getHomeSectionHref, SECTION_IDS } from '@/lib/constants'
 
 export const Header = () => {
   const t = useTranslations('nav')
   const locale = useLocale()
+  const pathname = usePathname()
   const otherLocale = locale === 'fr' ? 'en' : 'fr'
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -23,10 +24,9 @@ export const Header = () => {
   const handleCloseMenu = () => setMenuOpen(false)
 
   const navLinks = [
-    { href: `#${SECTION_IDS.projects}`, label: t('projects') },
-    { href: `#${SECTION_IDS.stack}`, label: t('skills') },
-    { href: `#${SECTION_IDS.stack}`, label: t('stack') },
-    { href: `#${SECTION_IDS.contact}`, label: t('contact') },
+    { href: getHomeSectionHref(locale, SECTION_IDS.projects), label: t('projects') },
+    { href: getHomeSectionHref(locale, SECTION_IDS.stack), label: t('stack') },
+    { href: getHomeSectionHref(locale, SECTION_IDS.contact), label: t('contact') },
   ]
 
   return (
@@ -36,7 +36,7 @@ export const Header = () => {
       }`}
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-6 md:px-10">
-        <Link href={`/${locale}`} className="flex items-center gap-3" onClick={handleCloseMenu}>
+        <Link href="/" className="flex items-center gap-3" onClick={handleCloseMenu}>
           <span className="flex h-6 w-6 items-center justify-center border border-violet text-[10px] font-semibold text-violet">
             LN
           </span>
@@ -56,7 +56,8 @@ export const Header = () => {
             </a>
           ))}
           <Link
-            href={`/${otherLocale}`}
+            href={pathname}
+            locale={otherLocale}
             className="font-body text-[12px] font-medium uppercase tracking-nav text-muted transition-colors hover:text-violet"
           >
             {t('langSwitch')}
@@ -101,7 +102,8 @@ export const Header = () => {
             ))}
             <li>
               <Link
-                href={`/${otherLocale}`}
+                href={pathname}
+                locale={otherLocale}
                 className="block font-body text-[13px] font-medium uppercase tracking-nav text-violet"
                 onClick={handleCloseMenu}
               >

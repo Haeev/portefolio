@@ -1,9 +1,12 @@
+'use client'
+
 import Link from 'next/link'
 import {
   PortableText,
   type PortableTextComponents,
 } from '@portabletext/react'
 import type { PortableTextBlock } from '@portabletext/types'
+import { isSafeExternalUrl } from '@/lib/safeUrl'
 
 const components: PortableTextComponents = {
   block: {
@@ -30,17 +33,20 @@ const components: PortableTextComponents = {
     em: ({ children }) => <em className="italic">{children}</em>,
     link: ({ children, value }) => {
       const href = value?.href
-      if (!href) return <>{children}</>
+
+      if (!isSafeExternalUrl(href)) {
+        return <span className="text-muted">{children}</span>
+      }
 
       return (
-        <Link
+        <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           className="text-violet underline-offset-4 transition-colors hover:underline"
         >
           {children}
-        </Link>
+        </a>
       )
     },
   },

@@ -1,38 +1,33 @@
-import { Syne, DM_Sans } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, getTranslations } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { routing } from '@/i18n/routing'
+import { routing, type Locale } from '@/i18n/routing'
+import { getSiteUrl } from '@/lib/siteUrl'
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider'
 import { Header } from '@/components/layout/Header'
-import '../globals.css'
-
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-})
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-})
 
 type LocaleLayoutProps = {
   children: React.ReactNode
   params: Promise<{ locale: string }>
 }
 
+export const dynamicParams = false
+
 export const generateStaticParams = () =>
   routing.locales.map((locale) => ({ locale }))
 
+const isValidLocale = (locale: string): locale is Locale =>
+  routing.locales.includes(locale as Locale)
+
 export const generateMetadata = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params
+
+  if (!isValidLocale(locale)) {
+    return { title: 'Not found' }
+  }
+
   const t = await getTranslations({ locale, namespace: 'meta' })
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+  const siteUrl = getSiteUrl()
 
   return {
     metadataBase: new URL(siteUrl),
@@ -57,23 +52,20 @@ export const generateMetadata = async ({ params }: { params: Promise<{ locale: s
 const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
   const { locale } = await params
 
-  if (!routing.locales.includes(locale as 'fr' | 'en')) {
+  if (!isValidLocale(locale)) {
     notFound()
   }
 
+  setRequestLocale(locale)
   const messages = await getMessages()
 
   return (
-    <html lang={locale} className={`${syne.variable} ${dmSans.variable}`}>
-      <body className="min-h-screen bg-deep font-body text-primary">
-        <NextIntlClientProvider messages={messages}>
-          <SmoothScrollProvider>
-            <Header />
-            <main>{children}</main>
-          </SmoothScrollProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <NextIntlClientProvider messages={messages}>
+      <SmoothScrollProvider>
+        <Header />
+        <main>{children}</main>
+      </SmoothScrollProvider>
+    </NextIntlClientProvider>
   )
 }
 

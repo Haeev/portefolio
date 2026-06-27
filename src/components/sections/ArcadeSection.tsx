@@ -66,12 +66,12 @@ export const ArcadeSection = () => {
             )}
           </div>
 
-          <p className="font-body text-sm text-faint">{t('controls')}</p>
+          <p className="font-body text-sm text-faint">{t('previewNote')}</p>
           <Link
             href={`/${locale}/play`}
-            className="inline-flex items-center justify-center rounded-sharp border border-hairline px-6 py-3 font-body text-[13px] font-medium uppercase tracking-nav text-primary transition-colors hover:border-violet hover:text-violet"
+            className="inline-flex items-center justify-center rounded-sharp border border-hairline px-6 py-3 font-body text-[13px] font-medium uppercase tracking-nav text-muted transition-colors hover:border-violet hover:text-violet"
           >
-            {t('fullscreen')}
+            {t('comingSoon')}
           </Link>
         </div>
 

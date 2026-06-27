@@ -1,21 +1,22 @@
 'use client'
 
 import { useTranslations, useLocale } from 'next-intl'
-import Link from 'next/link'
+import { Link, usePathname } from '@/i18n/navigation'
 import { Hairline } from '@/components/ui/Hairline'
 import { Reticle } from '@/components/ui/Reticle'
 import { MicroLabel } from '@/components/ui/MicroLabel'
-import { SECTION_IDS } from '@/lib/constants'
+import { getHomeSectionHref, SECTION_IDS } from '@/lib/constants'
 
 export const FooterSection = () => {
   const t = useTranslations('footer')
   const locale = useLocale()
+  const pathname = usePathname()
   const otherLocale = locale === 'fr' ? 'en' : 'fr'
 
   const navLinks = [
-    { href: `#${SECTION_IDS.projects}`, label: t('projects') },
-    { href: `#${SECTION_IDS.stack}`, label: t('stack') },
-    { href: `#${SECTION_IDS.contact}`, label: t('contact') },
+    { href: getHomeSectionHref(locale, SECTION_IDS.projects), label: t('projects') },
+    { href: getHomeSectionHref(locale, SECTION_IDS.stack), label: t('stack') },
+    { href: getHomeSectionHref(locale, SECTION_IDS.contact), label: t('contact') },
   ]
 
   return (
@@ -39,7 +40,8 @@ export const FooterSection = () => {
               </a>
             ))}
             <Link
-              href={`/${otherLocale}`}
+              href={pathname}
+              locale={otherLocale}
               className="font-body text-xs font-medium uppercase tracking-nav text-muted transition-colors hover:text-violet"
             >
               {t('langSwitch')}

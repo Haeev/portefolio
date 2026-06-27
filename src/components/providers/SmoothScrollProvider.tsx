@@ -29,6 +29,30 @@ export const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) =>
 
     lenis.on('scroll', ScrollTrigger.update)
 
+    const handleRefresh = () => {
+      lenis.resize()
+    }
+
+    ScrollTrigger.scrollerProxy(document.documentElement, {
+      scrollTop(value?: number) {
+        if (arguments.length && value !== undefined) {
+          lenis.scrollTo(value, { immediate: true })
+        }
+        return lenis.scroll
+      },
+      getBoundingClientRect() {
+        return {
+          top: 0,
+          left: 0,
+          width: window.innerWidth,
+          height: window.innerHeight,
+        }
+      },
+    })
+
+    ScrollTrigger.addEventListener('refresh', handleRefresh)
+    ScrollTrigger.refresh()
+
     const tick = (time: number) => {
       lenis.raf(time * 1000)
     }
@@ -38,6 +62,8 @@ export const SmoothScrollProvider = ({ children }: SmoothScrollProviderProps) =>
 
     return () => {
       gsap.ticker.remove(tick)
+      ScrollTrigger.removeEventListener('refresh', handleRefresh)
+      ScrollTrigger.scrollerProxy(document.documentElement, {})
       lenis.destroy()
       lenisRef.current = null
     }

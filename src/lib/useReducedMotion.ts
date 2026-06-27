@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 export const useReducedMotion = (): boolean => {
-  const [reducedMotion, setReducedMotion] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(true)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')

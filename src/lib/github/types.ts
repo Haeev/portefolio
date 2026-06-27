@@ -5,18 +5,29 @@ export type GitHubActivityStats = {
   streak: number
 }
 
+export type GitHubActivityStatsAvailability = {
+  commits: boolean
+  repos: boolean
+  stars: boolean
+  streak: boolean
+  heatmap: boolean
+}
+
 export type GitHubRepoItem = {
   name: string
   description: string
   url: string
 }
 
+export type GitHubActivitySource = 'live' | 'partial' | 'fallback'
+
 export type GitHubActivityData = {
   stats: GitHubActivityStats
+  statsAvailable: GitHubActivityStatsAvailability
   contributionData: number[][]
   repos: GitHubRepoItem[]
   fetchedAt: string
-  source: 'live' | 'fallback'
+  source: GitHubActivitySource
 }
 
 export type ContributionDay = {

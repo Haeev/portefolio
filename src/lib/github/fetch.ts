@@ -1,16 +1,17 @@
 import { GITHUB_USERNAME } from '@/lib/constants'
 import { githubFetch, githubRestUrl } from './client'
+import { createEmptyHeatmap } from './emptyHeatmap'
 import { getFallbackGitHubActivity } from './fallback'
 import { contributionCountToLevel, DAYS_PER_WEEK, WEEKS_TO_DISPLAY } from './levels'
 import { CONTRIBUTIONS_QUERY } from './queries'
 import { computeCurrentStreak } from './streak'
 import type {
   GitHubActivityData,
+  GitHubActivityStatsAvailability,
   GitHubRepoResponse,
   GitHubUserResponse,
   GraphQLContributionsResponse,
 } from './types'
-
 import type { ContributionWeek } from './types'
 
 const flattenContributionDays = (weeks: ContributionWeek[]) =>
@@ -95,6 +96,10 @@ const fetchRecentRepos = async (username: string) => {
 }
 
 const fetchContributions = async (username: string) => {
+  if (!process.env.GITHUB_TOKEN) {
+    throw new Error('GITHUB_TOKEN is required for GitHub GraphQL contributions')
+  }
+
   const response = await githubFetch(githubRestUrl('/graphql'), {
     method: 'POST',
     headers: {
@@ -131,6 +136,14 @@ const fetchContributions = async (username: string) => {
   }
 }
 
+const liveAvailability: GitHubActivityStatsAvailability = {
+  commits: true,
+  repos: true,
+  stars: true,
+  streak: true,
+  heatmap: true,
+}
+
 export const getGitHubActivity = async (): Promise<GitHubActivityData> => {
   const fallback = getFallbackGitHubActivity()
 
@@ -152,15 +165,22 @@ export const getGitHubActivity = async (): Promise<GitHubActivityData> => {
     if (!contributions) {
       return {
         stats: {
-          commits: fallback.stats.commits,
+          commits: 0,
           repos,
           stars,
-          streak: fallback.stats.streak,
+          streak: 0,
         },
-        contributionData: fallback.contributionData,
-        repos: recentRepos.length > 0 ? recentRepos : fallback.repos,
+        statsAvailable: {
+          commits: false,
+          repos: true,
+          stars: true,
+          streak: false,
+          heatmap: false,
+        },
+        contributionData: createEmptyHeatmap(),
+        repos: recentRepos,
         fetchedAt: new Date().toISOString(),
-        source: 'fallback',
+        source: 'partial',
       }
     }
 
@@ -171,6 +191,7 @@ export const getGitHubActivity = async (): Promise<GitHubActivityData> => {
         stars,
         streak: contributions.streak,
       },
+      statsAvailable: liveAvailability,
       contributionData: contributions.contributionData,
       repos: recentRepos,
       fetchedAt: new Date().toISOString(),

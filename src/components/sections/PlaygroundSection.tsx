@@ -1,7 +1,7 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { PlaygroundSkeleton } from '@/components/playground/PlaygroundSkeleton'
 import { SectionShell } from '@/components/ui/SectionShell'
@@ -25,7 +25,27 @@ const PlaygroundSandpack = dynamic(
 export const PlaygroundSection = () => {
   const t = useTranslations('playground')
   const ref = useRef<HTMLDivElement>(null)
+  const loadRef = useRef<HTMLDivElement>(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
   useScrollReveal(ref)
+
+  useEffect(() => {
+    const node = loadRef.current
+    if (!node || shouldLoad) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '200px 0px' }
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [shouldLoad])
 
   return (
     <SectionShell id={SECTION_IDS.playground} variant="raised" className="relative px-6 py-24 md:px-20">
@@ -39,7 +59,7 @@ export const PlaygroundSection = () => {
         </div>
         <Hairline />
 
-        <PlaygroundSandpack />
+        <div ref={loadRef}>{shouldLoad ? <PlaygroundSandpack /> : <PlaygroundSkeleton />}</div>
 
         <MicroLabel className="absolute bottom-10 left-6 md:left-10">{t('labelLive')}</MicroLabel>
       </div>

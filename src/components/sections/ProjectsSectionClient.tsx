@@ -112,21 +112,25 @@ export const ProjectsSectionClient = ({ projects }: ProjectsSectionClientProps) 
           </Link>
         </div>
         <Hairline />
-        <div className="flex flex-col gap-20 py-16">
-          {projects.map((project, index) => (
-            <ProjectRow
-              key={project._id}
-              number={`(${String(index + 1).padStart(2, '0')})`}
-              title={project.title}
-              pitch={project.pitch}
-              tags={project.stack ?? []}
-              linkLabel={t('viewProject')}
-              href={`/${locale}/projets/${project.slug}`}
-              coverUrl={urlForImage(project.cover, 1240, 840)}
-              imageFirst={index !== 1}
-            />
-          ))}
-        </div>
+        {projects.length > 0 ? (
+          <div className="flex flex-col gap-20 py-16">
+            {projects.map((project, index) => (
+              <ProjectRow
+                key={project._id}
+                number={`(${String(index + 1).padStart(2, '0')})`}
+                title={project.title}
+                pitch={project.pitch}
+                tags={project.stack ?? []}
+                linkLabel={t('viewProject')}
+                href={`/${locale}/projets/${project.slug}`}
+                coverUrl={urlForImage(project.cover, 1240, 840)}
+                imageFirst={index !== 1}
+              />
+            ))}
+          </div>
+        ) : (
+          <p className="py-16 font-body text-muted">{t('empty')}</p>
+        )}
         <MicroLabel className="absolute bottom-10 left-6 md:left-10">{countLabel}</MicroLabel>
         <div className="absolute bottom-8 left-6 md:left-7">
           <Reticle size="sm" color="violet" />

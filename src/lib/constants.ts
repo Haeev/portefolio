@@ -41,8 +41,9 @@ export const STACK_COLUMNS = {
 
 export const SOCIAL_LINKS = {
   github: 'https://github.com/Haeev',
-  linkedin: 'https://linkedin.com',
-  x: 'https://x.com',
 } as const
+
+export const getHomeSectionHref = (locale: string, sectionId: string) =>
+  `/${locale}#${sectionId}`
 
 export const EMAIL = 'loic.nowakowski@gmail.com'

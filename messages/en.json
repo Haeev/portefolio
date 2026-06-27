@@ -36,7 +36,8 @@
     "title": "WHAT I BUILD",
     "viewAll": "VIEW ALL →",
     "viewProject": "VIEW PROJECT →",
-    "labelCount": "// PROJECTS · {count, number, minimumIntegerDigits: 2}"
+    "labelCount": "// PROJECTS · {count, number, minimumIntegerDigits: 2}",
+    "empty": "No featured projects yet."
   },
   "stack": {
     "kicker": "// 02 · STACK",
@@ -54,6 +55,11 @@
     "degraded": "OFFLINE",
     "updatedAt": "Updated {relativeTime}",
     "fallbackUpdated": "Data unavailable — showing cached fallback",
+    "partialUpdated": "Partial data — some metrics unavailable",
+    "partial": "PARTIAL",
+    "unavailable": "—",
+    "noRepos": "No recent repositories available.",
+    "heatmapUnavailable": "Heatmap unavailable at the moment.",
     "stats": {
       "commits": { "label": "COMMITS" },
       "repos": { "label": "REPOS" },
@@ -81,11 +87,11 @@
   "arcade": {
     "kicker": "// 05 · ARCADE",
     "title": "PAUSE",
-    "subtitle": "A little neon world. Play here, or go fullscreen.",
+    "subtitle": "Visual preview — the interactive game is coming soon.",
     "level": "LEVEL 01",
-    "score": "SCORE: 1280",
-    "controls": "← → to move · SPACE to jump",
-    "fullscreen": "FULLSCREEN →",
+    "score": "PREVIEW",
+    "previewNote": "Controls and score are placeholders — full experience in development.",
+    "comingSoon": "COMING SOON →",
     "labelGame": "// GAME · 01"
   },
   "about": {
@@ -103,8 +109,6 @@
     "title": "LET'S BUILD SOMETHING?",
     "subtitle": "A project, a mission, an idea? Write to me.",
     "github": "GITHUB",
-    "linkedin": "LINKEDIN",
-    "x": "X",
     "available": "AVAILABLE",
     "timezone": "UTC+1 · CET"
   },

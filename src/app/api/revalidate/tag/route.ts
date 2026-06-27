@@ -1,6 +1,7 @@
 import { revalidateTag } from 'next/cache'
 import { type NextRequest, NextResponse } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
+import { sanitizeRevalidateTags } from '@/lib/revalidate/tags'
 
 type WebhookPayload = {
   tags?: string[]
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ message: 'Invalid signature' }, { status: 401 })
     }
 
-    const tags = body?.tags ?? ['project']
+    const tags = sanitizeRevalidateTags(body?.tags)
 
     for (const tag of tags) {
       revalidateTag(tag)
